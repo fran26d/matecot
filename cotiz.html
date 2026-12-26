@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cotización USD</title>
 <style>
-  body { margin:0; background:#1d120c; color:#fde8dc; text-align:center; padding:8px 10px; font:14px sans-serif; }
+  body { margin:0; background:#1d120c; color:#fde8dc; text-align:center; padding:8px 10px; font:bold 16px sans-serif; }
+  img { width:22px; vertical-align:-2px; border-radius:2px; }
 </style>
 </head>
 <body>
 USD 1 →
-<span id="c-ar">🇦🇷 ...</span> |
-<span id="c-mx">🇲🇽 ...</span> |
-<span id="c-co">🇨🇴 ...</span>
+<img src="https://flagcdn.com/w40/ar.png" alt="AR"> <span id="c-ar">...</span> |
+<img src="https://flagcdn.com/w40/mx.png" alt="MX"> <span id="c-mx">...</span> |
+<img src="https://flagcdn.com/w40/co.png" alt="CO"> <span id="c-co">...</span>
 <script>
 [
-  ['c-ar', '🇦🇷 ARS', 'https://dolarapi.com/v1/dolares/cripto'],
-  ['c-mx', '🇲🇽 MXN', 'https://mx.dolarapi.com/v1/cotizaciones/usd'],
-  ['c-co', '🇨🇴 COP', 'https://co.dolarapi.com/v1/cotizaciones/usd']
+  ['c-ar', 'ARS', 'https://dolarapi.com/v1/dolares/cripto'],
+  ['c-mx', 'MXN', 'https://mx.dolarapi.com/v1/cotizaciones/usd'],
+  ['c-co', 'COP', 'https://co.dolarapi.com/v1/cotizaciones/usd']
 ].forEach(function (f) {
   var el = document.getElementById(f[0]);
   fetch(f[2])
