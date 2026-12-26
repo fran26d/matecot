@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotización USD</title>
+<style>
+  body { margin:0; background:#1d120c; color:#fde8dc; text-align:center; padding:8px 10px; font:14px sans-serif; }
+</style>
+</head>
+<body>
+USD 1 →
+<span id="c-ar">🇦🇷 ...</span> |
+<span id="c-mx">🇲🇽 ...</span> |
+<span id="c-co">🇨🇴 ...</span>
+<script>
+[
+  ['c-ar', '🇦🇷 ARS', 'https://dolarapi.com/v1/dolares/cripto'],
+  ['c-mx', '🇲🇽 MXN', 'https://mx.dolarapi.com/v1/cotizaciones/usd'],
+  ['c-co', '🇨🇴 COP', 'https://co.dolarapi.com/v1/cotizaciones/usd']
+].forEach(function (f) {
+  var el = document.getElementById(f[0]);
+  fetch(f[2])
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { el.textContent = f[1] + ' $' + d.venta.toLocaleString('es-AR', { maximumFractionDigits: 2 }); })
+    .catch(function () { el.textContent = f[1] + ' sin datos'; });
+});
+</script>
+</body>
+</html>
